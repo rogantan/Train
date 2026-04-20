@@ -1,0 +1,54 @@
+﻿<UserControl x:Class="Train.Controllers.ItemController"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Train.Controllers"
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="1400" Background="White">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="300"/>
+        </Grid.ColumnDefinitions>
+        <StackPanel Grid.Column="0" Width="930">
+            <Border BorderBrush="Black" BorderThickness="1" Margin="0, 0, 600, 0" Height="40" Name="DiscountBox">
+                <TextBlock x:Name="DisBox" FontSize="20" Text="{Binding Discount}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <StackPanel Margin="10">
+                <TextBlock FontSize="25">
+                    <Run Text="{Binding Name.Name1}" />
+                    <Run Text="|" />
+                    <Run Text="{Binding Category.Name}" />
+                </TextBlock>
+                <TextBlock FontSize="25">
+                    <Run Text="Производитель:" />
+                    <Run Text="{Binding Creator.Name}"/>
+                </TextBlock>
+                <TextBlock FontSize="25">
+                    <Run Text="Поставщик:"/>
+                    <Run Text="{Binding Supplier.Name}"/>
+                </TextBlock>
+                <TextBlock FontSize="25" Name="CountBox">
+                    <Run Text="Количество на складе:"/>
+                    <Run Text="{Binding Count}"/>
+                </TextBlock>
+                <TextBlock FontSize="25" TextWrapping="Wrap" TextAlignment="Justify">
+                    <Run Text="Описание:"/>
+                    <Run Text="{Binding Description}"/>
+                </TextBlock>
+            </StackPanel>
+        </StackPanel>
+        <StackPanel Grid.Column="1">
+            <Border BorderBrush="Black" BorderThickness="1" Margin="0,0,0,0" Height="40">
+                <TextBlock  FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Run Name="OldPrice" Text="{Binding Price}" />
+                    <Run Name="NewPrice" />
+                </TextBlock>
+            </Border>
+            <Border BorderBrush="Black" BorderThickness="1" Margin="10">
+                <Image Name="Photo" MaxHeight="300" MaxWidth="300" />
+            </Border>
+        </StackPanel>
+    </Grid>
+</UserControl>
